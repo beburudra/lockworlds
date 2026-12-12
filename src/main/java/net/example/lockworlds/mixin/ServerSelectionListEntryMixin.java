@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -37,11 +37,13 @@ public abstract class ServerSelectionListEntryMixin {
     @Unique private static boolean lockworlds$loggedClickError;
 
     @Inject(method = "extractContent", at = @At("TAIL"))
-    private void lockworlds$renderIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta, CallbackInfo ci) {
+    private void lockworlds$renderIcon(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
         try {
             String key = lockworlds$serverKey();
             if (key == null) return;
 
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             boolean locked = LockConfig.get().isServerLocked(key);
             int iconX = lockworlds$iconX();
             int iconY = lockworlds$iconY();
@@ -52,7 +54,7 @@ public abstract class ServerSelectionListEntryMixin {
             }
 
             Identifier sprite = locked ? SPRITE_LOCKED : SPRITE_UNLOCKED;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, iconX, iconY, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, iconX, iconY, ICON_SIZE, ICON_SIZE);
 
             if (iconHovered) {
                 Component tip = locked

@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -37,11 +37,13 @@ public abstract class WorldSelectionListEntryMixin {
     @Unique private static boolean lockworlds$loggedClickError;
 
     @Inject(method = "extractContent", at = @At("TAIL"))
-    private void lockworlds$renderIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta, CallbackInfo ci) {
+    private void lockworlds$renderIcon(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
         try {
             String folder = lockworlds$folderName();
             if (folder == null) return;
 
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             boolean locked = LockConfig.get().isLocked(folder);
             int iconX = lockworlds$iconX();
             int iconY = lockworlds$iconY();
@@ -52,7 +54,7 @@ public abstract class WorldSelectionListEntryMixin {
             }
 
             Identifier sprite = locked ? SPRITE_LOCKED : SPRITE_UNLOCKED;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, iconX, iconY, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, iconX, iconY, ICON_SIZE, ICON_SIZE);
 
             if (iconHovered) {
                 Component tip = locked

@@ -3,6 +3,7 @@ package net.example.lockworlds;
 import net.example.lockworlds.config.LockConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -17,7 +18,7 @@ public class LockWorldsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("[LockWorlds] Initializing Lock Worlds mod (MC 26.3).");
+        LOGGER.info("[LockWorlds] Initializing Lock Worlds mod (MC 26.4).");
         LockConfig.get();
         LOGGER.info("[LockWorlds] Config loaded. Ready.");
     }
@@ -26,6 +27,6 @@ public class LockWorldsClient implements ClientModInitializer {
         Minecraft client = Minecraft.getInstance();
         if (client == null) return;
 
-        client.getSoundManager().play(SimpleSoundInstance.forUI(LOCK_SOUND_EVENT, 1.0F, 1.0F));
+        client.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(LOCK_SOUND_EVENT), 1.0F, 1.0F));
     }
 }
